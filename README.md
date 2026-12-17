@@ -110,7 +110,7 @@ npm test
 - **database:** truncation, masking through `SELECT *` and views, refusal of queries naming sensitive columns, connection-level read-only
 - **server:** a real MCP `Client` talks to the server over an in-memory transport (tool listing, results, errors, input validation, audit log)
 
-CI runs typecheck, tests and build on Linux and Windows with Node 22 and 24.
+CI runs typecheck, tests and build on Linux (Node 22 and 24) and Windows (Node 24).
 
 ## Limitations
 
