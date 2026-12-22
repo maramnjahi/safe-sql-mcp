@@ -22,7 +22,7 @@ export function createFixture(overrides: Partial<Config> = {}): { config: Config
   db.close();
 
   return {
-    config: { databasePath, maxRows: 10, maxQueryLength: 500, maskPatterns: DEFAULT_MASK_PATTERNS, ...overrides },
+    config: { databasePath, maxRows: 10, maxQueryLength: 500, maxDatabaseMb: 64, maskPatterns: DEFAULT_MASK_PATTERNS, ...overrides },
     cleanup: () => rmSync(dir, { recursive: true, force: true }),
   };
 }

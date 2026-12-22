@@ -2,13 +2,15 @@ export interface Config {
   databasePath: string;
   maxRows: number;
   maxQueryLength: number;
+  /** The safe copy lives in memory, so larger databases are refused instead of exhausting it. */
+  maxDatabaseMb: number;
   /** Lower-case substrings; a column whose name contains one is treated as sensitive. */
   maskPatterns: string[];
 }
 
 export const DEFAULT_MASK_PATTERNS = ["password", "passwd", "secret", "token", "api_key", "apikey", "email", "phone", "ssn"];
 
-const USAGE = "Usage: safe-sql-mcp --db <path> [--max-rows 200] [--max-query-length 5000] [--mask password,email,...]";
+const USAGE = "Usage: safe-sql-mcp --db <path> [--max-rows 200] [--max-query-length 5000] [--max-db-mb 256] [--mask password,email,...]";
 
 export function parseArgs(argv: string[], env: NodeJS.ProcessEnv = {}): Config {
   const options = new Map<string, string>();
@@ -29,6 +31,7 @@ export function parseArgs(argv: string[], env: NodeJS.ProcessEnv = {}): Config {
     databasePath,
     maxRows: positiveInt(options.get("max-rows") ?? env.SAFE_SQL_MAX_ROWS, 200, "max-rows"),
     maxQueryLength: positiveInt(options.get("max-query-length"), 5000, "max-query-length"),
+    maxDatabaseMb: positiveInt(options.get("max-db-mb"), 256, "max-db-mb"),
     maskPatterns: mask
       ? mask.split(",").map((p) => p.trim().toLowerCase()).filter(Boolean)
       : DEFAULT_MASK_PATTERNS,
