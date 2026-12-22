@@ -9,7 +9,7 @@ type Log = (entry: Record<string, unknown>) => void;
 export const stderrLog: Log = (entry) => process.stderr.write(`${JSON.stringify({ time: new Date().toISOString(), ...entry })}\n`);
 
 export function createServer(db: ReadOnlyDatabase, log: Log = stderrLog): McpServer {
-  const server = new McpServer({ name: "safe-sql-mcp", version: "0.1.0" });
+  const server = new McpServer({ name: "safe-sql-mcp", version: "0.2.0" });
   const readOnly = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
 
   const run = (tool: string, action: () => unknown) => {

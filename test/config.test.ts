@@ -6,6 +6,7 @@ describe("parseArgs", () => {
     expect(parseArgs(["--db", "shop.db"])).toEqual({
       databasePath: "shop.db",
       maxRows: 200,
+      maxDatabaseMb: 256,
       maxQueryLength: 5000,
       maskPatterns: DEFAULT_MASK_PATTERNS,
     });
